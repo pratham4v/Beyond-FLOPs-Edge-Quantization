@@ -1,0 +1,72 @@
+# Backbone configurations for edge vision benchmark
+# All models use 224x224 input, batch_size=1
+
+backbones:
+  - name: resnet18
+    timm_name: resnet18
+    input_size: [3, 224, 224]
+    supported_precisions: [fp32, int8]
+    description: "ResNet-18 baseline CNN"
+
+  - name: mobilenetv2
+    timm_name: mobilenetv2_100
+    input_size: [3, 224, 224]
+    supported_precisions: [fp32, int8]
+    description: "MobileNetV2 with depthwise separable convolutions"
+
+  - name: shufflenetv2_x1_0
+    timm_name: shufflenet_v2_x1_0
+    input_size: [3, 224, 224]
+    supported_precisions: [fp32, int8]
+    description: "ShuffleNetV2 1.0x with channel shuffle"
+
+  - name: mobilevit_s
+    timm_name: mobilevit_s
+    input_size: [3, 224, 224]
+    supported_precisions: [fp32, int8]
+    description: "MobileViT-S hybrid CNN+Transformer"
+
+  - name: efficientformer_l1
+    timm_name: efficientformer_l1
+    input_size: [3, 224, 224]
+    supported_precisions: [fp32, int8]
+    description: "EfficientFormer-L1 MetaFormer architecture"
+
+# Precision support matrix
+precisions:
+  fp32:
+    pytorch: true
+    onnxruntime: true
+    description: "Full precision float32"
+  int8:
+    pytorch: true
+    onnxruntime: true
+    description: "Static post-training quantization (PTQ)"
+  int4:
+    pytorch: false
+    onnxruntime: "experimental"
+    description: "INT4 weight-only quantization (not recommended on this CPU)"
+
+# Benchmark parameters
+benchmark:
+  warmup_runs: 10
+  timed_runs: 50
+  batch_size: 1
+  num_threads: 2
+  input_size: 224
+  device: "cpu"
+
+# Data paths (relative to project root)
+data:
+  val_dir: "data/imagenet_val"
+  calib_dir: "data/calib"
+  calib_samples: 500
+  val_subset_ratio: 0.1  # Use 10% of val set (5k images)
+
+# Output paths
+output:
+  models_dir: "models"
+  results_dir: "results"
+  raw_csv: "results/raw/benchmark_results.csv"
+  summary_dir: "results/summary"
+  plots_dir: "results/plots"

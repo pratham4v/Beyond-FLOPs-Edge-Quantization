@@ -1,0 +1,28 @@
+# Core ML
+torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+torchvision==0.20.1+cpu --index-url https://download.pytorch.org/whl/cpu
+timm==1.0.12
+onnx==1.17.0
+onnxruntime==1.20.0
+onnxruntime-extensions==0.8.0
+
+# Data / eval
+Pillow==10.4.0
+numpy==1.26.4
+pandas==2.2.2
+tqdm==4.66.5
+psutil==6.0.0
+pyyaml==6.0.1
+
+# Quantization (built into torch 2.5+)
+# torch.ao.quantization is included
+
+# Plotting / reporting
+matplotlib==3.9.2
+seaborn==0.13.2
+plotly==5.24.1
+kaleido==0.2.1
+
+# Utils
+rich==13.9.2
+tabulate==0.9.0

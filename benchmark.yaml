@@ -1,0 +1,39 @@
+# Benchmark execution configuration
+benchmark:
+  warmup_runs: 10
+  timed_runs: 50
+  batch_size: 1
+  num_threads: 2
+  device: "cpu"
+  dtype: "float32"
+
+# Threading control for reproducibility
+threading:
+  intra_op_threads: 2
+  inter_op_threads: 1
+  omp_num_threads: 2
+  mkl_num_threads: 2
+
+# Memory monitoring
+memory:
+  sample_interval_ms: 10
+  track_peak_rss: true
+  track_peak_vram: false  # Not applicable on CPU
+
+# Accuracy evaluation
+accuracy:
+  top_k: 1
+  metric: "top1"
+
+# Logging
+logging:
+  level: "INFO"
+  console: true
+  file: "results/raw/benchmark.log"
+  progress_bar: true
+
+# Failure handling
+failure_handling:
+  continue_on_error: true
+  log_errors: true
+  error_log: "results/raw/errors.log"
