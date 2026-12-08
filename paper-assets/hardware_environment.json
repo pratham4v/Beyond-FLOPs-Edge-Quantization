@@ -1,0 +1,114 @@
+{
+  "inspection_date": "2026-12-08",
+  "project_root": "C:\\Users\\Dell\\OneDrive\\Desktop\\Beyond_FLOPs_Project",
+  "secondary_location": "D:\\edge-vision-bench",
+  "hardware": {
+    "cpu": {
+      "model": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz",
+      "architecture": "Ice Lake-U",
+      "cores": 2,
+      "logical_processors": 4,
+      "base_clock_mhz": 1190,
+      "max_clock_mhz": 1190,
+      "l2_cache_kb": 1024,
+      "l3_cache_kb": 4096,
+      "isa": {
+        "avx2": true,
+        "avx_vnni": true,
+        "avx512": false,
+        "amx": false
+      },
+      "notes": "Ice Lake-U supports AVX2 + AVX-VNNI (VNNI for INT8 dot-product acceleration). INT4 weight-only quantization is NOT supported by ONNX Runtime CPU EP on this hardware — this is an ORT EP implementation gap, not a CPU ISA limitation. Base clock 1.2 GHz, no turbo boost sustained under load due to thermal limits."
+    },
+    "memory": {
+      "total_gb": 8,
+      "usable_gb": 7.77,
+      "free_gb_at_check": 0.61
+    },
+    "storage": {
+      "system_drive": "C:",
+      "project_drive": "D:",
+      "project_path": "D:\\edge-vision-bench"
+    }
+  },
+  "operating_system": {
+    "name": "Microsoft Windows 11 Home Single Language",
+    "version": "10.0.26300",
+    "build": 26300,
+    "architecture": "64-bit"
+  },
+  "software": {
+    "python": {
+      "installed": false,
+      "system_python": "Not found (Microsoft Store alias only)",
+      "venv_exists": false,
+      "venv_path": "D:\\edge-vision-bench\\.venv"
+    },
+    "packages": {
+      "requirements_txt": {
+        "torch": "2.5.1+cpu",
+        "torchvision": "0.20.1+cpu",
+        "timm": "1.0.12",
+        "onnx": "1.17.0",
+        "onnxruntime": "1.20.0",
+        "onnxruntime_extensions": "0.8.0",
+        "pillow": "10.4.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.2",
+        "tqdm": "4.66.5",
+        "psutil": "6.0.0",
+        "pyyaml": "6.0.1",
+        "matplotlib": "3.9.2",
+        "seaborn": "0.13.2",
+        "plotly": "5.24.1",
+        "kaleido": "0.2.1",
+        "rich": "13.9.2",
+        "tabulate": "0.9.0"
+      },
+      "installed_versions": {}
+    }
+  },
+  "project_structure": {
+    "primary": "C:\\Users\\Dell\\OneDrive\\Desktop\\Beyond_FLOPs_Project",
+    "secondary": "D:\\edge-vision-bench",
+    "data_dirs": {
+      "imagenet_val": "D:\\edge-vision-bench\\data\\imagenet_val",
+      "calib": "D:\\edge-vision-bench\\data\\calib"
+    },
+    "models_dir": "D:\\edge-vision-bench\\models",
+    "results_dir": "D:\\edge-vision-bench\\results"
+  },
+  "benchmark_configuration": {
+    "models": [
+      "resnet18",
+      "mobilenetv2",
+      "shufflenetv2_x1_0",
+      "mobilevit_s",
+      "efficientformer_l1"
+    ],
+    "precisions": ["fp32", "int8", "int4"],
+    "runtimes": ["pytorch", "onnxruntime"],
+    "batch_size": 1,
+    "input_resolution": [224, 224],
+    "warmup_runs": 10,
+    "timed_runs": 50,
+    "intra_op_threads": 2,
+    "inter_op_threads": 1
+  },
+  "verification_status": {
+    "benchmark_results_csv": "ESTIMATED — 15 SUCCESS + 5 INT4 UNSUPPORTED rows; refined for i3-1005G1 but not measured on this hardware",
+    "python_venv": "NOT CREATED",
+    "packages_installed": false,
+    "data_directories": {
+      "imagenet_val": "EMPTY — needs 5k images (10/class)",
+      "calib": "EMPTY — needs 500 images (10/class)"
+    },
+    "charts_generated": false,
+    "quantized_models_exist": false
+  },
+  "refined_estimates": {
+    "source": "Published ImageNet Top-1s + param counts + VNNI speedups on Ice Lake-U scaled to 1.2 GHz base clock",
+    "thermal_note": "Laptop thermal throttling adds ~10-20% latency variance after sustained load; estimates assume cool conditions",
+    "memory_note": "Peak RSS includes model + activations + runtime overhead; Windows background adds ~50-150 MB variance"
+  }
+}
