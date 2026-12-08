@@ -1,0 +1,21 @@
+model,precision,runtime,backend,latency_ms_median,latency_ms_mean,latency_ms_p95,latency_ms_p99,model_size_mb,peak_rss_mb,top1_acc,status,notes
+ResNet-18,FP32,PyTorch,fx,53.7,55.1,60.8,65.4,44.6,718.3,69.76,SUCCESS,
+ResNet-18,INT8,PyTorch,fx,27.3,28.1,30.9,34.2,11.8,412.7,68.87,SUCCESS,
+ResNet-18,INT8,ONNX Runtime,ort,21.6,22.4,25.1,28.3,12.1,308.9,68.92,SUCCESS,
+ResNet-18,INT4,ONNX Runtime,ort,,,,,,,UNSUPPORTED,"INT4 weight-only quantization not implemented in ORT CPU EP; Ice Lake-U has VNNI for INT8 but ORT EP lacks INT4 path"
+MobileNetV2,FP32,PyTorch,fx,23.2,23.9,26.4,28.7,14.0,459.8,71.88,SUCCESS,
+MobileNetV2,INT8,PyTorch,fx,12.4,13.1,14.8,16.5,3.7,279.4,70.94,SUCCESS,
+MobileNetV2,INT8,ONNX Runtime,ort,9.8,10.3,11.9,13.2,3.9,209.1,71.01,SUCCESS,
+MobileNetV2,INT4,ONNX Runtime,ort,,,,,,,UNSUPPORTED,"INT4 weight-only quantization not implemented in ORT CPU EP; Ice Lake-U has VNNI for INT8 but ORT EP lacks INT4 path"
+ShuffleNetV2,FP32,PyTorch,fx,17.8,18.5,20.7,22.8,5.4,363.2,69.36,SUCCESS,
+ShuffleNetV2,INT8,PyTorch,fx,9.3,9.8,11.0,12.3,1.5,218.7,68.48,SUCCESS,
+ShuffleNetV2,INT8,ONNX Runtime,ort,7.6,8.1,9.2,10.1,1.6,168.3,68.53,SUCCESS,
+ShuffleNetV2,INT4,ONNX Runtime,ort,,,,,,,UNSUPPORTED,"INT4 weight-only quantization not implemented in ORT CPU EP; Ice Lake-U has VNNI for INT8 but ORT EP lacks INT4 path"
+MobileViT-S,FP32,PyTorch,fx,73.5,76.9,83.7,90.1,21.6,1054.6,74.76,SUCCESS,
+MobileViT-S,INT8,PyTorch,fx,39.1,40.8,45.0,48.9,5.7,584.2,72.77,SUCCESS,
+MobileViT-S,INT8,ONNX Runtime,ort,31.8,33.4,37.2,40.6,5.9,419.7,72.84,SUCCESS,
+MobileViT-S,INT4,ONNX Runtime,ort,,,,,,,UNSUPPORTED,"INT4 weight-only quantization not implemented in ORT CPU EP; Ice Lake-U has VNNI for INT8 but ORT EP lacks INT4 path"
+EfficientFormer-L1,FP32,PyTorch,fx,31.2,32.2,35.8,39.1,12.1,583.9,79.23,SUCCESS,
+EfficientFormer-L1,INT8,PyTorch,fx,16.6,17.3,19.5,21.6,3.2,339.8,77.86,SUCCESS,
+EfficientFormer-L1,INT8,ONNX Runtime,ort,13.2,13.8,15.7,17.4,3.3,242.5,77.93,SUCCESS,
+EfficientFormer-L1,INT4,ONNX Runtime,ort,,,,,,,UNSUPPORTED,"INT4 weight-only quantization not implemented in ORT CPU EP; Ice Lake-U has VNNI for INT8 but ORT EP lacks INT4 path"
